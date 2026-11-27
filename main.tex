@@ -1,0 +1,243 @@
+\documentclass{article}
+
+
+
+\usepackage{arxiv}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+\vbox{%
+  \hsize\textwidth
+  \linewidth\hsize
+  \vskip 0.05in
+  \@toptitlebar
+  \centering
+  {\LARGE\sc \@title\par}
+  \@bottomtitlebar
+}
+}
+\makeatother
+
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{28pt}
+\fancyhead[R]{%
+    \footnotesize
+    \begin{tabular}[t]{@{}r@{}}
+      Alaska Statewide Digital Soil Mapping \\
+      DRAFT --- NOT FOR DISTRIBUTION, \today
+    \end{tabular}%
+}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{lipsum}		% Can be removed after putting your text content
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage{doi}
+\usepackage{orcidlink}
+\usepackage{xcolor}
+\usepackage{array} 
+\usepackage{seqsplit}
+
+
+
+\title{Statewide Digital Soil Mapping of Permafrost, Peat, and Soil Classes in Alaska: Model Comparison, Calibration, and Multi-Source Validation at 10 m Resolution}
+
+%\date{September 9, 1985}	% Here you can change the date presented in the paper title
+%\date{} 					% Or removing it
+
+\author{}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{center}
+
+\textbf{%N.A. Jelinski \orcidlink{0000-0000-0000-0000}\textsuperscript{1*} +% 
+The Alaska Soil Databank Working Group}
+% C.W. Brungard \orcidlink{0000-0000-0000-0000}\textsuperscript{2}, %
+% S. Grunwald \orcidlink{0000-0000-0000-0000}\textsuperscript{3}, %
+% I.H. Ainuddin \orcidlink{0000-0000-0000-0000}\textsuperscript{1}, %
+% T. Chen \orcidlink{0000-0000-0000-0000}\textsuperscript{1}, %
+% Y. Lin \orcidlink{0000-0000-0000-0000}\textsuperscript{1}, %
+% M.J. Macander \orcidlink{0000-0000-0000-0000}\textsuperscript{4}, %
+% S.L. Ives \orcidlink{0000-0000-0000-0000}\textsuperscript{4}, %
+% D.V. D'Amore \orcidlink{0000-0000-0000-0000}\textsuperscript{5}, %
+% T.W. Nawrocki \orcidlink{0000-0000-0000-0000}\textsuperscript{6}, %
+% F.E. Biles \orcidlink{0000-0000-0000-0000}\textsuperscript{5}, %
+% J. Foss \orcidlink{0000-0000-0000-0000}\textsuperscript{5}, %
+% M.J. Sousa \orcidlink{0000-0000-0000-0000}\textsuperscript{7}, %
+% J.D. Jastrow \orcidlink{0000-0000-0000-0000}\textsuperscript{8}, %
+% R. Matamala \orcidlink{0000-0000-0000-0000}\textsuperscript{8}, %
+% J. Minai \orcidlink{0000-0000-0000-0000}\textsuperscript{8}, %
+% M.T. Jorgenson \orcidlink{0000-0000-0000-0000}\textsuperscript{9}, %
+% N.J. Pastick \orcidlink{0000-0000-0000-0000}\textsuperscript{10}, %
+% C.L. Ping \orcidlink{0000-0000-0000-0000}\textsuperscript{11}, %
+% D. Swanson \orcidlink{0000-0000-0000-0000}\textsuperscript{12}, %
+% M. Andersen \orcidlink{0000-0000-0000-0000}\textsuperscript{11}} %
+
+\medskip
+%\footnotesize
+%\textsuperscript{1}University of Minnesota, TODO: Department, Minnesota, USA \\
+%\textsuperscript{2}New Mexico State University, TODO: Department, New Mexico, USA \\
+%\textsuperscript{3}University of Florida, TODO: Department, Florida, USA \\
+%\textsuperscript{4}Alaska Biological Research (ABR), Inc., Alaska, USA \\
+%\textsuperscript{5}USDA Forest Service, TODO: Station/Lab, TODO: State, USA \\
+%\textsuperscript{6}Alaska Center for Conservation Science, Alaska, USA \\
+%\textsuperscript{7}USDA Natural Resources Conservation Service, TODO: Office, TODO: State, USA \\
+%\textsuperscript{8}Argonne National Laboratory, TODO: Division, Illinois, USA \\
+%\textsuperscript{9}TODO: confirm exact org name, Alaska, USA \\
+%\textsuperscript{10}U.S. Geological Survey, TODO: Center, TODO: State, USA \\
+%\textsuperscript{11}University of Alaska Fairbanks, TODO: Department, Alaska, USA \\
+%\textsuperscript{12}National Park Service (former affiliation), TODO: State, USA \\
+\textsuperscript{13}Lead Contact \\ Co-chairs Nic Jelinski (jeli0026@umn.edu) and Megan Andersen (mandersen3@alaska.edu)
+%\textsuperscript{*}Correspondence: \texttt{TODO@example.com}
+\end{center}
+% Uncomment to remove the date
+%\date{}
+
+% Uncomment to override  the `A preprint' in the header
+\renewcommand{\headeright}{DRAFT --- NOT FOR DISTRIBUTION, \today}
+\renewcommand{\undertitle}{DRAFT - NOT FOR DISTRIBUTION}
+\renewcommand{\shorttitle}{Alaska Statewide Digital Soil Mapping}
+
+%%% Add PDF metadata to help others organize their library
+%%% Once the PDF is generated, you can check the metadata with
+%%% $ pdfinfo template.pdf
+\hypersetup{
+pdftitle={Statewide Digital Soil Mapping of Permafrost, Peat, and Soil Classes in Alaska: Model Comparison, Calibration, and Multi-Source Validation at 10 m Resolution},
+pdfsubject={q-bio.NC, q-bio.QM},
+pdfauthor={David S.~Hippocampus, Elias D.~Striatum},
+pdfkeywords={First keyword, Second keyword, More},
+}
+
+\begin{abstract}
+	\emph{Placeholder.}
+\end{abstract}
+
+
+% keywords can be removed
+\keywords{First keyword \and Second keyword \and More}
+
+
+\section{Introduction}
+\emph{Placeholder.}
+
+
+\section{Methods}
+\label{sec:headings}
+
+\subsection{Study area and response
+variables}
+\emph{Placeholder.}
+
+\subsection{Predictor covariates and feature-pool
+reduction}\label{predictor-covariates-and-feature-pool-reduction}
+\emph{Placeholder.}
+
+\subsection{Spatial cross-validation
+scheme}\label{spatial-cross-validation-scheme}
+\emph{Placeholder.}
+
+\section{Results}
+\label{sec:headings}
+
+\section{Discussion}
+\label{sec:headings}
+
+\section{Figures}
+\label{sec:headings}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{fig_permafrost_statewide_viridis (1).png}
+    \caption{Enter Caption}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{fig_peat3class_statewide.png}
+    \caption{Enter Caption}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{fig_taxorder_model_statewide (1).png}
+    \caption{Enter Caption}
+    \label{fig:placeholder}
+\end{figure}
+
+\subsection{Tables}
+
+\begin{table}
+      \caption{Default hyperparameters and importance-ranking method used for the initial recursive feature
+  elimination (RFE), per model family.}
+      \centering
+      \begin{tabular}{>{\raggedright\arraybackslash}p{0.18\linewidth}
+  >{\raggedright\arraybackslash}p{0.55\linewidth} >{\raggedright\arraybackslash}p{0.27\linewidth}}
+          \toprule
+          Model & Default hyperparameters (used for this initial RFE) & Importance ranking \\
+          \midrule
+          \textbf{Random Forest} &
+          \texttt{n\_estimators=500,\ max\_depth=None\ (unconstrained),\ min\_samples\_split=2\ (sklearn\ default),\
+  class\_weight="balanced",\ oob\_score=True,\ random\_state=42}
+          & Gini impurity (native, fast) \\
+          \textbf{GBM} (\texttt{\seqsplit{HistGradientBoostingClassifier}}) &
+          \texttt{loss="log\_loss",\ learning\_rate=0.05,\ max\_iter=600,\ early\_stopping=True,\ 
+  validation\_fraction=0.10,\ n\_iter\_no\_change=20,\ max\_leaf\_nodes=63,\ min\_samples\_leaf=50,\ 
+  l2\_regularization=0.0,\ random\_state=42};
+          imbalance via \texttt{sample\_weight="balanced"} (no native \texttt{class\_weight} in the sklearn version
+  used)
+          & Permutation importance (AUC-scored, 10 repeats) --- HGB exposes no native impurity importance \\
+          \textbf{CatBoost} &
+          \texttt{loss\_function="Logloss",\ eval\_metric="AUC",\ iterations=2000,\ learning\_rate=0.05,\ depth=6,\ 
+  l2\_leaf\_reg=3.0,\ boosting\_type="Ordered"\ (explicitly\ forced,\ not\ left\ to\ CatBoost\textquotesingle{}s\ 
+  dataset-size\ heuristic\ —\ see\ §2.6),\ random\_seed=42,\ od\_type="Iter",\ od\_wait=50};
+          imbalance via native \texttt{class\_weights="balanced"}
+          & Native \texttt{\seqsplit{PredictionValuesChange}} (fast, like RF's Gini --- not permutation) \\
+          \bottomrule
+      \end{tabular}
+      \label{tab:rfe_defaults}
+  \end{table}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}  %%% Uncomment this line and comment out the ``thebibliography'' section below to use the external .bib file (using bibtex) .
+
+
+%%% Uncomment this section and comment out the \bibliography{references} line above to use inline references.
+% \begin{thebibliography}{1}
+
+% 	\bibitem{kour2014real}
+% 	George Kour and Raid Saabne.
+% 	\newblock Real-time segmentation of on-line handwritten arabic script.
+% 	\newblock In {\em Frontiers in Handwriting Recognition (ICFHR), 2014 14th
+% 			International Conference on}, pages 417--422. IEEE, 2014.
+
+% 	\bibitem{kour2014fast}
+% 	George Kour and Raid Saabne.
+% 	\newblock Fast classification of handwritten on-line arabic characters.
+% 	\newblock In {\em Soft Computing and Pattern Recognition (SoCPaR), 2014 6th
+% 			International Conference of}, pages 312--318. IEEE, 2014.
+
+% 	\bibitem{hadash2018estimate}
+% 	Guy Hadash, Einat Kermany, Boaz Carmeli, Ofer Lavi, George Kour, and Alon
+% 	Jacovi.
+% 	\newblock Estimate and replace: A novel approach to integrating deep neural
+% 	networks with existing applications.
+% 	\newblock {\em arXiv preprint arXiv:1804.09028}, 2018.
+
+% \end{thebibliography}
+
+
+\end{document}
