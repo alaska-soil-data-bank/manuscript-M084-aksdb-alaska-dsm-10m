@@ -47,7 +47,7 @@
 \usepackage{xcolor}
 \usepackage{array} 
 \usepackage{seqsplit}
-
+\usepackage{pdflscape} % Use 'lscape' instead if you don't want the PDF viewer to rotate the page
 
 
 \title{AKSDB-GRIDS-10m: Alaska Statewide Digital Soil Mapping of Permafrost, Peat, and Soil Classes: Model Comparison, Calibration, and Multi-Source Validation}
@@ -448,5 +448,28 @@ U.S. Geological Survey. 2026. USGS Watershed Boundary Dataset (WBD) for 2-digit 
 
 % \end{thebibliography}
 
+% SUPPLEMENTARY INFORMATION - WILL EVENTUALLY BECOME A SEPARATE DOCUMENT
+\clearpage
+\section*{Supplementary Information}
+
+% Reset counters
+\setcounter{section}{0}
+\setcounter{equation}{0}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\setcounter{page}{1}
+
+% Add 'S' prefix to numbering
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thepage}{S\arabic{page}}
+
+% Start your SI sections normally
+\begin{landscape}
+\section{Covariate descriptions}
+
+\end{landscape}
 
 \end{document}
