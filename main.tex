@@ -175,6 +175,14 @@ We developed a soil mask layer within the maximal prediction domain based on num
 \begin{itemize}
 \item Dynamic World (Brown et al., 2022): Sentinel-2 based land cover classes - used percent of summer 2020-2023 observations classified as "water" or "built-up". 10m native resolution aligned to gSSURGO grid.
 
+\end{itemize}
+
+The following rules were used on a pixel-by-pixel basis to classify pixels in the mask:
+
+\begin{itemize}
+\item \textit{Water} : if Dynamic World has water >= 50\% of observations (summer 2020-2023) *and/or* at least two of Hansen (water), Pastick (water), NALCMS (water) agree on water.
+\item \textit{Perennial snow/ice} : Pastick (ice) *and/or* NALCMS snow/ice, however the water rule overrides any perennial ice/snow determination and this is never used in MLRA 245 (Arctic Foothills) and MLRA 246 (Arctic Coastal Plain). This is because summer scenes contain significant ice during the growing season on lakes and as aufeis on rivers - these should be excluded and there are no glaciers that occur in these MLRAs (RGI 7.0 Consortium, 2023). \textbf{\textit{Q: why not just use the RGI as well then?? Should look into this.}} 
+
 
 \end{itemize}
 
@@ -385,6 +393,9 @@ Total (2 watersheds) & & 29{,}463 & 311 & 1.1 \\
 Brown, C.F., Brumby, S.P., Guzder-Williams, B. et al. Dynamic World, Near real-time global 10m land use land cover mapping. Sci Data 9, 251 (2022). https://doi.org/10.1038/s41597-022-01307-4
 
 Jones, K.A., Niknami, L.S., Buto, S.G., and Decker, D., 2022, Federal standards and procedures for the national Watershed Boundary Dataset (WBD) (5th ed.): U.S. Geological Survey Techniques and Methods 11-A3, 54 p., https://pubs.usgs.gov/tm/11/a3/
+
+RGI 7.0 Consortium, 2023. Randolph Glacier Inventory - A Dataset of Global Glacier Outlines, Version 7.0. Boulder, Colorado USA. NSIDC: National Snow and Ice Data Center. doi:10.5067/f6jmovy5navz. Online access: https://doi.org/10.5067/f6jmovy5navz  https://doi.org/10.5067/f6jmovy5navz
+Retrieved: 01:51 19 Dec 2026 (UTC)
 
 U.S. Census Bureau. (2026). 2026 TIGER/Line Shapefiles: States (tl\_2026\_us\_state) [Dataset]. https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html
 
