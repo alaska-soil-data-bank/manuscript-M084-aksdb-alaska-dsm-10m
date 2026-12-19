@@ -170,6 +170,13 @@ Over the past 10 years, several data compilation efforts have been attempted for
 \subsection{Prediction domain and compute architecture}
 Our maximal prediction domain (bounding box: latitude 49.113 to 71.457 N; longitude 157.406 E across 180 to 117.150 W; or EPSG:3338 x -2173225 to 1500005, y 410415 to 2384025) includes the entirety of the US state of Alaska and its outlying islands, defined by the the U.S. Census Bureau TIGER/Line state boundary, including coastal waters and offshore islands (U.S. Census Bureau, 2026), which includes all HUC-8 watersheds in Alaska (U.S. Geological Survey, 2026). This product utilizes the US-Canada segment from the International Boundary Commission. Additionally, the maximal pediction domain included the entirety of HUC-8 watersheds that crossed the US-Canadian border, defined by the USGS Watershed Boundary Dataset (USGS, 2026; Jones et al., 2022) (Figure 1).
 
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{fig_domain_coverage-2.png}
+    \caption{Enter Caption}
+    \label{fig:placeholder}
+\end{figure}
+
 \subsection{Soil mask and land use layer}
 We developed a soil mask layer within the maximal prediction domain based on numerous data sources as individual data sources were not sufficient. Each of the non-soil classes was decided on a pixel-by pixel from land cover data sources, each of which was aligned to the 10m canonical gSSURGO grid:
 
@@ -203,7 +210,8 @@ There are several known issues with the current version of this mask, but it is 
 
 \subsection{Target variable descriptors} Four target variables were developed from the aksdb-point v0.1.0 dataset for harmonization and modeling. 
 
-\subsection{Covariate stack: curation and X}
+\subsection{Covariate curation}
+
 
 \subsection{DEM pre-processing and hydro-morphometric extraction}
 
