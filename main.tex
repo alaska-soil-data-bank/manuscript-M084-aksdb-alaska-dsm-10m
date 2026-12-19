@@ -188,7 +188,11 @@ The following rules were used on a pixel-by-pixel basis to classify pixels:
 \end{itemize}
 
 \textbf{Tier 2 - Use Predictions with Caution}
-
+\begin{itemize}
+\item \textit{NLCD Cultivated Crops} : NLCD Class 82.
+\item \textit{Mining/Extraction} : Manually digitized polygons and combined polygons from the DOT polygon and point datasets AND the historic mining layer. Then within those manually digitized polygons, any Dynamic World bare class >= 50\% of observations (summer 2020-2023) and/or NLCD barren (class 31) OR NALCMS barren (class 16).
+\item \textit{Recent Harvests} : Forest harvest datasets - what qualifies as recent - disturbance datasets from Timm and also Kevin/Erik Lilleskov. And SE Alaska harvest dataset from Frances.
+\end{itemize}
 
 \subsection{Point observation training dataset} The point observation training dataset was version 1 of the Alaska Soil Databank point dataset, which contains > 35,000 observations of soil and soil adjacent X from several different sources, harmonized. The dataset itself and harmonization process are described in X.
 
