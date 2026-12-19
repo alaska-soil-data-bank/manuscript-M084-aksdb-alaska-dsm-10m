@@ -177,15 +177,17 @@ We developed a soil mask layer within the maximal prediction domain based on num
 
 \end{itemize}
 
-The following rules were used on a pixel-by-pixel basis to classify pixels in the mask:
+The following rules were used on a pixel-by-pixel basis to classify pixels:
+
+\textbf{Tier 1 - Exclude From Predictions}
 
 \begin{itemize}
 \item \textit{Water} : if Dynamic World has water >= 50\% of observations (summer 2020-2023) *and/or* at least two of Hansen (water), Pastick (water), NALCMS (water) agree on water.
-\item \textit{Perennial snow/ice} : Pastick (ice) *and/or* NALCMS snow/ice, however the water rule overrides any perennial ice/snow determination and this is never used in MLRA 245 (Arctic Foothills) and MLRA 246 (Arctic Coastal Plain). This is because summer scenes contain significant ice during the growing season on lakes and as aufeis on rivers - these should be excluded and there are no glaciers that occur in these MLRAs (RGI 7.0 Consortium, 2023). \textbf{\textit{Q: why not just use the RGI as well then?? Should look into this.}} 
-
-
+\item \textit{Perennial snow/ice} : Pastick (ice) *and/or* NALCMS snow/ice, however the water rule overrides any perennial ice/snow determination and this is never used in MLRA 245 (Arctic Foothills) and MLRA 246 (Arctic Coastal Plain). This is because summer scenes contain significant ice during the growing season on lakes and as aufeis on rivers - these should be excluded and there are no glaciers that occur in these MLRAs (RGI 7.0 Consortium, 2023). \textbf{\textit{Q: why not just use the RGI as well then?? Should look into this.}}
+\item \textit{Urban} : if Dynamic World has "built-up" class >= 50\% of observations (summer 2020-2023) *and/or* NLCD "developed" classes or subclasses (21-24; **need to list which ones by name**).
 \end{itemize}
 
+\textbf{Tier 2 - Use Predictions with Caution}
 
 
 \subsection{Point observation training dataset} The point observation training dataset was version 1 of the Alaska Soil Databank point dataset, which contains > 35,000 observations of soil and soil adjacent X from several different sources, harmonized. The dataset itself and harmonization process are described in X.
