@@ -213,8 +213,8 @@ There are several known issues with the current version of this mask, but it is 
 \subsection{Covariate curation}
 An initial pool of 258 individual covariate layers (Pool A) was considered (Supplementary Table S1) - these were produced from 7 data sources:
 \begin{itemize}
-\item \textit{Elevation Composite (1 layer)} : An foundational 10m resolution elevation composite was produced for Alaska and adjacent parts of Canada as a part of the AKVEG Map project (Nawrocki et al., 2026). This elevation composite combined the statewide Alaska IfSAR 5m DTM (DGGS Staff, 2013; USGS EROS, 2018) and in adjacent Canada the Copernicus GLO-30 (ESA and Airbus, 2022), both resampled bilinearly to 10m resolution on the common AKVEG map-domain grid, co-registered with the Sentinel-2 composites (described below). 
-\item \textit{Elevation Derivatives (113 layers)} : 
+\item \textit{Elevation Composite (1 layer)} : An foundational 10m resolution elevation composite [\textit{elev}] was produced for Alaska and adjacent parts of Canada as a part of the AKVEG Map project (Nawrocki et al., 2026). This elevation composite combined the statewide Alaska IfSAR 5m DTM (DGGS Staff, 2013; USGS EROS, 2018) and in adjacent Canada the Copernicus GLO-30 (ESA and Airbus, 2022), both resampled bilinearly to 10m resolution on the common AKVEG map-domain grid, co-registered with the Sentinel-2 composites (described below). 
+\item \textit{Elevation Conditioning (2 layers)} : The raw elevation composite (\textit{elev}) was clipped by HUC-8 watershed boundary (inclusive of entire HUC-8 watersheds originting in Alaska and extending into Canada) using the USGS Watershed Boundary Dataset (USGS, 2026; Jones et al., 2022)
 
 \end{itemize}
 
