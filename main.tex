@@ -228,7 +228,7 @@ An initial pool of 258 individual covariate layers (Pool A) was considered (Supp
 \text{TWI} = \ln \left( \frac{\text{mca}}{\tan(\text{local slope} + 0.01^\circ)}) \right)
 \end{equation}
 Note that this was done over raw catchment area, not specific catchment area, so every raw TWI value is higher by \textit{ln(10)} relative to TWI values on specific catchment areas. The pattern and ranking / relative values should be unchanged however, so this does not affect subsquent model performance.
-\item \textit{Potential Incoming Solar Radiation (14 layers)} : Potential Direct Incoming Solar Radiation \textit{psirdir\_*} and Potential Diffuse Incoming Solar Radiation \textit{psirdif\_*} were quantified using SAGA GIS 9.3.1 \textit{ta\_lighting 2; SolarRadiation.cpp} for the 22nd of each month from January, February, March, April, May, June, and December in the year 2023. This was run in 4 hour timesteps for each day (sun's position sampled at 0, 4, 8, 12, 16, 20, and 24 hr) under an atmosphere model with no water vapor or dust inputs. The values from each timestep were summed, multiplied by the 4 hr step, and converted to kWh/m2.
+\item \textit{Potential Incoming Solar Radiation (14 layers)} : Potential Direct Incoming Solar Radiation \textit{psirdir\_*} and Potential Diffuse Incoming Solar Radiation \textit{psirdif\_*} were quantified using SAGA GIS 9.3.1 \textit{ta\_lighting 2; SolarRadiation.cpp} for the 22nd of each month from January, February, March, April, May, June, and December in the year 2023. This was run in 4 hour timesteps for each day (sun's position sampled at 0, 4, 8, 12, 16, 20, and 24 hr) under an atmosphere model with no water vapor or dust inputs. The values from each timestep were summed, multiplied by the 4 hr step, and converted to kWh/m2. The diffuse layer is reduced from the direct by the local sky view factor (Oke, 1988). Horizons blocked by distant ridges are ignored.
 \end{itemize}
 
 \end{itemize}
@@ -460,6 +460,8 @@ Lindsay, J.B., and K. Dhun. 2015. Modelling surface drainage patterns in altered
 Lindsay, J.B. 2016a. Whitebox GAT: a case study in geomorphometric analysis. Computers & Geosciences 95:75–84. https://doi.org/10.1016/j.cageo.2016.07.003
 
 Lindsay, J.B. 2016b. Efficient hybrid breaching-filling sink removal methods for flow path enforcement in digital elevation models. Hydrological Processes 30:846–857. https://doi.org/10.1002/hyp.10648
+
+Oke, T.R. 1988. Boundary Layer Climates. London: Taylor \& Francis.
 
 RGI 7.0 Consortium, 2023. Randolph Glacier Inventory - A Dataset of Global Glacier Outlines, Version 7.0. Boulder, Colorado USA. NSIDC: National Snow and Ice Data Center. doi:10.5067/f6jmovy5navz. Online access: https://doi.org/10.5067/f6jmovy5navz  https://doi.org/10.5067/f6jmovy5navz
 Retrieved: 01:51 19 Dec 2026 (UTC)
