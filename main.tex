@@ -229,7 +229,7 @@ An initial pool of 258 individual covariate layers (Pool A) was considered (Supp
 \end{equation}
 Note that this was done over raw catchment area, not specific catchment area, so every raw TWI value is higher by \textit{ln(10)} relative to TWI values on specific catchment areas. The pattern and ranking / relative values should be unchanged however, so this does not affect subsquent model performance.
 \item \textit{Potential Incoming Solar Radiation (14 layers)} : Potential Direct Incoming Solar Radiation \textit{psirdir\_*} and Potential Diffuse Incoming Solar Radiation \textit{psirdif\_*} were quantified using SAGA GIS 9.3.1 \textit{ta\_lighting 2; SolarRadiation.cpp} for the 22nd of each month from January, February, March, April, May, June, and December in the year 2023. This was run in 4 hour timesteps for each day (sun's position sampled at 0, 4, 8, 12, 16, 20, and 24 hr) under an atmosphere model with no water vapor or dust inputs. The values from each timestep were summed, multiplied by the 4 hr step, and converted to kWh/m2. The diffuse layer is reduced from the direct by the local sky view factor (Oke, 1988). Horizons blocked by distant ridges are ignored.
-\item \textit{Mass Balance INdex (3 layers)} : Mass Balance Index [\textit{mbi\_*}] was quantified using SAGA GIS 9.3.1 \textit{ta\_morphometry 10; mass\_balance\_index.cpp} for the 22nd of each month from January, February, March, April, May, June, and December in the year 2023. 
+\item \textit{Mass Balance INdex (3 layers)} : Mass Balance Index [\textit{mbi\_*}] was quantified using SAGA GIS 9.3.1 \textit{ta\_morphometry 10; mass\_balance\_index.cpp}. [\textit{mbi\_*}] computes for the 3 x 3 neighborhood around each cell 
 \end{itemize}
 
 \end{itemize}
@@ -246,9 +246,7 @@ Note that this was done over raw catchment area, not specific catchment area, so
 
 \subsubsection{Dynamic World v1 (from Sentinel-2)}
 
-\subsection{DEM pre-processing and hydro-morphometric extraction}
-
-\section{Machine Learning Framework, Modeling and Masking}
+\section{Machine Learning Framework}
 \label{sec:headings}
 
 \subsection{Model calibration and supervised machine learning suite}
