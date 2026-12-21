@@ -213,6 +213,7 @@ There are several known issues with the current version of this mask, but it is 
 
 \subsection{Covariate curation}
 An initial pool of 258 individual covariate layers (Pool A) was considered (Supplementary Table S1) - these were produced from 7 data sources:
+\subsubsection{Elevation and Elevation Derivatives}
 \begin{itemize}
 \item \textit{Elevation Composite (1 layer)} : An foundational 10m resolution elevation composite [\textit{elev}] was produced for Alaska and adjacent parts of Canada as a part of the AKVEG Map project (Nawrocki et al., 2026). This elevation composite combined the statewide Alaska IfSAR 5m DTM (DGGS Staff, 2013; USGS EROS, 2018) and in adjacent Canada the Copernicus GLO-30 (ESA and Airbus, 2022), both resampled bilinearly to 10m resolution on the common AKVEG map-domain grid, co-registered with the Sentinel-2 composites (described below). 
 \item \textit{Pit-Filled Elevation (1 layer)} : The raw elevation composite
@@ -222,12 +223,27 @@ An initial pool of 258 individual covariate layers (Pool A) was considered (Supp
 \begin{itemize}
 \item \textit{Neighborhood Focal Statistics (15 layers)} : Neighborhood focal statistics were produced using three neighborhood sizes (4, 16, and 32 cells). Minimum neighborhood elevation [\textit{minelev\_*}], difference from mean neighborhood elevation (raw height difference between a cell and its surroundings) [\textit{diffmeanelev\_*}], deviation from mean neighborhood elevation (unitless relative height position normalized by neighborhood terrain roughness) [\textit{devmeanelev\_*}], standard deviation of neighborhood elevation [\textit{stddevelev\_*}], and neighborhood percentile elevation (the percentage of cells within a local neighborhood that have an elevation lower than a cell) [\textit{perctelev\_*}] were all calculated using SAGA GIS 9.3.1 \textit{statistics\_grid 1; GSGrid\_Residuals.cpp}. Relative elevation (cell elevation minus the neighborhood minimum elevation) [\textit{relelev\_*}] was calculated using SAGA GIS 9.3.1 \textit{grid\_calculus 3; grid\_difference.cpp}
 \item \textit{Multiscale Topographic Position Index (2 layers)} : Multiscale Topographic Position Index (TPI) was quantified using SAGA GIS 9.3.1 \textit{ta\_morphometry 28; tpi.cpp} using two maximum scale sizes (4 and 32 cells), each with minimum scale set to 1 cell and only 2 evaluated scales. Mulstiscale TPI [\textit{tpi\_*}] initially calculates standard TPI for a given scale and then converts values to z-scores using the mean and standard deviation of the whole grid being processed. For each cell, the algorithm keeps whichever of the two standardized values is larger in absolute size.  
-\item \textit{Topographic Wetness Index (5 layers)} : Catchment Area [\textit{ca}], Modified Catchment Area [\textit{mca}], and Topographic Wetness Index [\textit{twi}] were quantified using SAGA GIS 9.3.1 \textit{ta\_hydrology 15; SAGA\_Wetness\_Index.cpp}. [\textit{ca}] was calculated on a cell by cell basis by splitting flow among downhill neighbors, weighted by slope angle. Each cell's catchment area is the sum of all the cell areas that flow into it. Modified catchment area (calculated using suction = 10 and suction = 1,000) [\textit{mca}] spreads wetness on flats depending on the value of the suction parameter, which spread wetness widely at low values (i.e. 10) and high values (i.e. 1,000) approach unmodified catchment area. This repeats until nothing changes, and the result is smoothed over the cell and its 8 neighbors. Finally, Topographic Wetness Index [\textit{twi}] was calculated as:
+\item \textit{Topographic Wetness Index (5 layers)} : Catchment Area [\textit{ca}], Modified Catchment Area [\textit{mca}], and Topographic Wetness Index [\textit{twi}] were quantified using SAGA GIS 9.3.1 \textit{ta\_hydrology 15; SAGA\_Wetness\_Index.cpp} (Böhner et al., 2002, Böhner et al., 2006). [\textit{ca}] was calculated on a cell by cell basis by splitting flow among downhill neighbors, weighted by slope angle. Each cell's catchment area is the sum of all the cell areas that flow into it. Modified catchment area (calculated using suction = 10 and suction = 1,000) [\textit{mca}] spreads wetness on flats depending on the value of the suction parameter, which spread wetness widely at low values (i.e. 10) and high values (i.e. 1,000) approach unmodified catchment area. This repeats until nothing changes, and the result is smoothed over the cell and its 8 neighbors. Finally, Topographic Wetness Index [\textit{twi}] was calculated as:
 \begin{equation}
 \text{TWI} = \ln \left( \frac{\text{mca}}{\tan(\text{local slope} + 0.01^\circ)}) \right)
 \end{equation}
 Note that this was done over raw catchment area, not specific catchment area, so every raw TWI value is higher by \textit{ln(10)} relative to TWI values on specific catchment areas. The pattern and ranking / relative values should be unchanged however, so this does not affect subsquent model performance.
+\item \textit{Potential Incoming Solar Radiation (14 layers)} : Potential Direct Incoming Solar Radiation \textit{psirdir\_*} and Potential Diffuse Incoming Solar Radiation \textit{psirdif\_*} were quantified using SAGA GIS 9.3.1 \textit{ta\_lighting 2; SolarRadiation.cpp} for the 22nd of each month from January, February, March, April, May, June, and December in the year 2023. This was run in 4 hour timesteps for each day (sun's position sampled at 0, 4, 8, 12, 16, 20, and 24 hr) under an atmosphere model with no water vapor or dust inputs. The values from each timestep were summed, multiplied by the 4 hr step, and converted to kWh/m2.
 \end{itemize}
+
+\end{itemize}
+
+\subsubsection{Coastline Polygon}
+
+\subsubsection{SNAP Climate}
+
+\subsubsection{Daymet v4 Climate}
+
+\subsubsection{Sentinel-2 L2A}
+
+\subsubsection{Sentinel-1 GRD}
+
+\subsubsection{Dynamic World v1 (from Sentinel-2)}
 
 \subsection{DEM pre-processing and hydro-morphometric extraction}
 
