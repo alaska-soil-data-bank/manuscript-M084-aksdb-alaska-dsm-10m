@@ -251,6 +251,37 @@ Note that this was done over raw catchment area, not specific catchment area, so
 
 \subsection{Model calibration and supervised machine learning suite}
 
+\begin{table}
+      \caption{Default hyperparameters and importance-ranking method used for the initial recursive feature
+  elimination (RFE), per model family.}
+      \centering
+      \begin{tabular}{>{\raggedright\arraybackslash}p{0.18\linewidth}
+  >{\raggedright\arraybackslash}p{0.55\linewidth} >{\raggedright\arraybackslash}p{0.27\linewidth}}
+          \toprule
+          Model & Default hyperparameters (used for this initial RFE) & Importance ranking \\
+          \midrule
+          \textbf{Random Forest} &
+          \texttt{n\_estimators=500,\ max\_depth=None\ (unconstrained),\ min\_samples\_split=2\ (sklearn\ default),\
+  class\_weight="balanced",\ oob\_score=True,\ random\_state=42}
+          & Gini impurity (native, fast) \\
+          \textbf{GBM} (\texttt{\seqsplit{HistGradientBoostingClassifier}}) &
+          \texttt{loss="log\_loss",\ learning\_rate=0.05,\ max\_iter=600,\ early\_stopping=True,\ 
+  validation\_fraction=0.10,\ n\_iter\_no\_change=20,\ max\_leaf\_nodes=63,\ min\_samples\_leaf=50,\ 
+  l2\_regularization=0.0,\ random\_state=42};
+          imbalance via \texttt{sample\_weight="balanced"} (no native \texttt{class\_weight} in the sklearn version
+  used)
+          & Permutation importance (AUC-scored, 10 repeats) --- HGB exposes no native impurity importance \\
+          \textbf{CatBoost} &
+          \texttt{loss\_function="Logloss",\ eval\_metric="AUC",\ iterations=2000,\ learning\_rate=0.05,\ depth=6,\ 
+  l2\_leaf\_reg=3.0,\ boosting\_type="Ordered"\ (explicitly\ forced,\ not\ left\ to\ CatBoost\textquotesingle{}s\ 
+  dataset-size\ heuristic\ —\ see\ §2.6),\ random\_seed=42,\ od\_type="Iter",\ od\_wait=50};
+          imbalance via native \texttt{class\_weights="balanced"}
+          & Native \texttt{\seqsplit{PredictionValuesChange}} (fast, like RF's Gini --- not permutation) \\
+          \bottomrule
+      \end{tabular}
+      \label{tab:rfe_defaults}
+  \end{table}
+
 \subsection{Predictor covariates and feature-pool
 reduction}\label{predictor-covariates-and-feature-pool-reduction}
 \emph{Placeholder.}
