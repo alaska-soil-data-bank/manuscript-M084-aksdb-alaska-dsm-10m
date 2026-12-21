@@ -214,7 +214,9 @@ There are several known issues with the current version of this mask, but it is 
 An initial pool of 258 individual covariate layers (Pool A) was considered (Supplementary Table S1) - these were produced from 7 data sources:
 \begin{itemize}
 \item \textit{Elevation Composite (1 layer)} : An foundational 10m resolution elevation composite [\textit{elev}] was produced for Alaska and adjacent parts of Canada as a part of the AKVEG Map project (Nawrocki et al., 2026). This elevation composite combined the statewide Alaska IfSAR 5m DTM (DGGS Staff, 2013; USGS EROS, 2018) and in adjacent Canada the Copernicus GLO-30 (ESA and Airbus, 2022), both resampled bilinearly to 10m resolution on the common AKVEG map-domain grid, co-registered with the Sentinel-2 composites (described below). 
-\item \textit{Elevation Conditioning (2 layers)} : The raw elevation composite (\textit{elev}) was clipped by HUC-8 watershed boundary (inclusive of entire HUC-8 watersheds originting in Alaska and extending into Canada) using the USGS Watershed Boundary Dataset (USGS, 2026; Jones et al., 2022)
+\item \textit{Pit-Filled Elevation (1 layer)} : The raw elevation composite
+(\textit{elev}) was clipped by HUC-8 watershed boundary (inclusive of entire HUC-8 watersheds originting in Alaska and extending into Canada) using the USGS Watershed Boundary Dataset (USGS, 2026; Jones et al., 2022) with a 1-km buffer. The \textit{FillSingleCellPits} algorithm in Whitebox Tools v2.4.0 (Lindsay, 2016; \textit{fill\_pits.rs}) was used raise single pit cells (defined as any single cell that does not have a single adjacent neighbor (8 neighbors) that is lower) to the elevation of their lowest neighbor. A single \textit{FillSingleCellPits} pass was made over the entire grid with no repeat. This algorithm only fills pits that are one cell in size, so multi-cell pits or depressions survive.
+\item \textit{Conditioned Elevation (2 layers)} : Two conditioned elevation layers were produced from (\textit{fscp}), a hydrologically conditioned elevation layer (\textit{hcel}) and a D-infinity flow accumulation layer (\textit{dfa}). To produce (\textit{hcel}), the single cell pit-filled elevation layer (\textit{fscp}) was fed into the \textit{BreachDepressionsLeastCost} algorithm in Whitebox Tools v2.4.0 (Lindsay, 2015; \textit{breach\_depressions\_least\_cost.rs}), which intoduces a small negative $\Delta$ elevation (-0.0001m) to each remaining multi-pit cell based on the elevation of its lowest neighbor. Subsequently, from each multi-cell pit starting with the lowest elevation cell, the tool cuts the cheapest downhill channel to a lower cell, within a 10-cell radius and a maximum of 1m of elevation lowering. Any multi-cell depression that cannot be drained under those limits remains as it is.   
 
 \end{itemize}
 
@@ -422,6 +424,12 @@ European Space Agency and Airbus. 2022. Copernicus DEM (GLO-30, release 2022_1) 
 
 Jones, K.A., Niknami, L.S., Buto, S.G., and Decker, D., 2022, Federal standards and procedures for the national Watershed Boundary Dataset (WBD) (5th ed.): U.S. Geological Survey Techniques and Methods 11-A3, 54 p., https://pubs.usgs.gov/tm/11/a3/
 
+Lindsay, J.B., and K. Dhun. 2015. Modelling surface drainage patterns in altered landscapes using LiDAR. International Journal of Geographical Information Science 29:397–411. https://doi.org/10.1080/13658816.2014.975715
+
+Lindsay, J.B. 2016a. Whitebox GAT: a case study in geomorphometric analysis. Computers & Geosciences 95:75–84. https://doi.org/10.1016/j.cageo.2016.07.003
+
+Lindsay, J.B. 2016b. Efficient hybrid breaching-filling sink removal methods for flow path enforcement in digital elevation models. Hydrological Processes 30:846–857. https://doi.org/10.1002/hyp.10648
+
 RGI 7.0 Consortium, 2023. Randolph Glacier Inventory - A Dataset of Global Glacier Outlines, Version 7.0. Boulder, Colorado USA. NSIDC: National Snow and Ice Data Center. doi:10.5067/f6jmovy5navz. Online access: https://doi.org/10.5067/f6jmovy5navz  https://doi.org/10.5067/f6jmovy5navz
 Retrieved: 01:51 19 Dec 2026 (UTC)
 
@@ -430,6 +438,8 @@ U.S. Census Bureau. (2026). 2026 TIGER/Line Shapefiles: States (tl\_2026\_us\_st
 U.S. Geological Survey, Earth Resources Observation and Science (EROS) Center. 2018. Interferometric Synthetic Aperture Radar (IFSAR) Alaska. https://doi.org/10.5066/P9C064CO
 
 U.S. Geological Survey. 2026. USGS Watershed Boundary Dataset (WBD) for 2-digit Hydrologic Unit – Region 19. U.S. Geological Survey, The National Map.
+
+U.S. Geological Survey. Watershed Boundary Dataset (WBD), 8-digit hydrologic units, Region 19 (Alaska) [dataset]. The National Map. https://www.usgs.gov/national-hydrography/watershed-boundary-dataset
 
 \bibliographystyle{unsrtnat}
 \bibliography{references}  %%% Uncomment this line and comment out the ``thebibliography'' section below to use the external .bib file (using bibtex) .
