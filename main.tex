@@ -237,7 +237,9 @@ Note that this was done over raw catchment area, not specific catchment area, so
 \end{equation}
 The SPI algorithm uses a slope grid made with \textit{ta\_morphometry 0; Morphometry.cpp} method 6, which is a 9-parameter polynomial on a 3x3 window (Zevenbergen and Thorne, 1987). This slope grid is distinct from the standard slope grid produced as part of the Morphometric Features terrain derivative set (see below) and inherent to the method - it does not exist separately as a covariate. 
 \item \textit{Potential Incoming Solar Radiation (14 layers)} : Potential Direct Incoming Solar Radiation \textit{psirdir\_*} and Potential Diffuse Incoming Solar Radiation \textit{psirdif\_*} were quantified using SAGA GIS 9.3.1 \textit{ta\_lighting 2; SolarRadiation.cpp} for the 22nd of each month from January, February, March, April, May, June, and December in the year 2023. This was run in 4 hour timesteps for each day (sun's position sampled at 0, 4, 8, 12, 16, 20, and 24 hr) under an atmosphere model with no water vapor or dust inputs. The values from each timestep were summed, multiplied by the 4 hr step, and converted to kWh/m2. The diffuse layer is reduced from the direct by the local sky view factor (Oke, 1988). Horizons blocked by distant ridges are ignored.
-\item \textit{Mass Balance Index (3 layers)} : Mass Balance Index [\textit{mbi\_*}] was quantified using SAGA GIS 9.3.1 \textit{ta\_morphometry 10; mass\_balance\_index.cpp}. To produce [\textit{mbi\_*}], both the combined slope gradient and neighborhood curvature (across N-S and E-W neighbors) for a 3x3 neighborhood around each cell was calculated as:
+\item \textit{Mass Balance Index (3 layers)} : Mass Balance Index [\textit{mbi\_*}] was quantified using SAGA GIS 9.3.1 \textit{ta\_morphometry 10; mass\_balance\_index.cpp}. To produce [\textit{mbi\_*}], both the combined slope gradient and bidirectional curvature (across N-S and E-W neighbors) for a 3x3 neighborhood around each cell were calculated. 
+
+The combined slope gradient was calculated as:
 
 \begin{subequations}
 \begin{align}
@@ -249,7 +251,17 @@ The SPI algorithm uses a slope grid made with \textit{ta\_morphometry 0; Morphom
 
 where $L$[m] is the resolution of the DEM (in this case 10m), $x$ is the horizontal cell number, and $y$ is the vertical cell number, $S_{x}$ is the horizonal slope gradient across the cell [m m\textsuperscript{-1}], $S_{y}$ is the vertical slope gradient across the cell [m m\textsuperscript{-1}], and $S_{x,y}$ is the combined slope gradient for cell $x$.
 
+The bidirectional curvature was calculated as:
 
+\begin{subequations}\label{eq:curv}
+\begin{align}
+\kappa_{x} &= \frac{1}{L^2}\left(\frac{z_{x+1} + z_{x-1}}{2} - z\right)
+\label{eq:curv-d} \\
+\kappa_{y} &= \frac{1}{L^2}\left(\frac{z_{y+1} + z_{y-1}}{2} - z\right)
+\label{eq:curv-e} \\
+\kappa_{x,y} &= -2\,(\kappa_{x} + \kappa_{y}) \label{eq:curv-k}
+\end{align}
+\end{subequations}
 
 and the departure of neighborhood curvature awere calculated for a 3x3 neighborhood window 
 \item \textit{Convergence INdex (3 layers)} : Convergence index [\textit{ci\_*}] was quantified using SAGA GIS 9.3.1 \textit{ta\_morphometry 2; Convergence\_Radius.cpp}. 
