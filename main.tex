@@ -362,19 +362,19 @@ where $a$, $b$, $c$, $d$, and $e$ are the coefficients of the fitted quadratic s
 \label{tab:curvature}
 \begin{tabular}{@{}llp{5.6cm}l@{}}
 \toprule
-Layer & Symbol & Description \\
+Layer & Symbol & Description & Value meaning\\
 \midrule
-\texttt{profc\_*} & $\kappa_{\mathrm{prof}}$  & Curvature along the steepest slope, corrected for steepness \\ 
-\texttt{planc\_*} & $\kappa_{\mathrm{plan}}$  & Curvature along the contour line, how sharply cntour lines turn, i.e. where flow lines converge or spread \\
-\texttt{longc\_*} & $\kappa_{\mathrm{long}}$  & Curvature along the steepest slope, not corrected for steepness \\
-\texttt{crosc\_*} & $\kappa_{\mathrm{cross}}$ & Curvature across the slope, how pronounced a hollow or spurr is \\ 
-\texttt{maxc\_*}  & $\kappa_{\mathrm{max}}$   & Most convex curvature in any direction \\
-\texttt{minc\_*}  & $\kappa_{\mathrm{min}}$   & Most concave curvature in any direction \\
+\texttt{profc\_*} & $\kappa_{\mathrm{prof}}$  & Curvature along the steepest slope, corrected for steepness & $> 0$ = convex, $< 0$ = concave\\ 
+\texttt{planc\_*} & $\kappa_{\mathrm{plan}}$  & Curvature along the contour line, how sharply cntour lines turn, i.e. where flow lines converge or spread & $> 0$ = **\textbf{concave}**, $< 0$ = **\textbf{convex}**\\
+\texttt{longc\_*} & $\kappa_{\mathrm{long}}$  & Curvature along the steepest slope, not corrected for steepness & $> 0$ = convex, $< 0$ = concave\\
+\texttt{crosc\_*} & $\kappa_{\mathrm{cross}}$ & Curvature across the slope, how pronounced a hollow or spurr is & $> 0$ = convex, $< 0$ = concave\\ 
+\texttt{maxc\_*}  & $\kappa_{\mathrm{max}}$   & Most convex curvature in any direction & $> 0$ = convex, $< 0$ = concave; \\
+\texttt{minc\_*}  & $\kappa_{\mathrm{min}}$   & Most concave curvature in any direction & $> 0$ = convex, $< 0$ = concave\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-For [\textit{profc\_*}], [\textit{planc\_*}], [\textit{profc\_*}]
+For [\textit{profc\_*}], [\textit{longc\_*}], [\textit{crosc\_*}], [\textit{maxc\_*}], and [\textit{minc\_*}], positive values ($> 0$) represent convex curvature, while negative values ($< 0$) represent concave curvature.  
 
 \item \textit{Relative Heights and Slope Positions (5 layers)} : Vector Ruggedness Measure [\textit{vrm\_*}] was quantified using SAGA GIS 9.3.1 \textit{ta\_morphometry 14; relative\_heights.cpp} 
 \item \textit{Topographic Openness (6 layers)} : Positive openness [\textit{po\_*}] and negative openness [\textit{no\_*}] were quantified using SAGA GIS 9.3.1 \textit{ta\_lighting 5; topographic\_openness.cpp} 
