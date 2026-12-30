@@ -325,15 +325,35 @@ TRI represents the typical elevation difference between a cell and its surroundi
 
 where $z$ is the elevation of the center cell, $z_i$[m] is the elevation of cell $i$ in the neighborhood window, and $n$ is the number of cells in the window, including the center cell. We used window radii of 4 cells [\textit{tri\_4}] (9x9 window), 16 cells [\textit{tri\_16}] (33 x 33 cell window) and 32 cells [\textit{tri\_32}] (65 x 65 cell window). The SAGA TRI algorithm differs from \citet{rileyTerrainRuggednessIndex1999} by using the mean rather than the sum of squared elevation differences.
 
-\item \textit{Morphometric Features and Terrain Surface Convexity (30 layers)} : Standard morphometric features [\textit{morpfeat\_*}], slope [\textit{sl\_*}], aspect [\textit{aspct\_*}], and curvatures (profile [\textit{profc\_*}], plan [\textit{planc\_*}], longitudinal [\textit{longc\_*}], cross-sectional[\textit{crosc\_*}], maximum [\textit{maxc\_*}], minimum [\textit{minc\_*}]) were quantified using SAGA GIS 9.3.1 \textit{ta\_morphometry 23; param\_scale.cpp}, while Terrain Surface Convexity [\textit{tsc\_*}] was quantified using SAGA GIS 9.3.1 \textit{ta\_morphometry 21; tc\_iwahashi\_pike.cpp} using three neighborhood sizes (4, 16, and 32 cells) for all metrics
+\item \textit{Morphometric Features and Terrain Surface Convexity (30 layers)} : Standard morphometric features [\textit{morpfeat\_*}], slope [\textit{sl\_*}], aspect [\textit{aspct\_*}], and curvatures (profile [\textit{profc\_*}], plan [\textit{planc\_*}], longitudinal [\textit{longc\_*}], cross-sectional[\textit{crosc\_*}], maximum [\textit{maxc\_*}], minimum [\textit{minc\_*}]) were quantified using SAGA GIS 9.3.1 \textit{ta\_morphometry 23; param\_scale.cpp}, while Terrain Surface Convexity [\textit{tsc\_*}] was quantified using SAGA GIS 9.3.1 \textit{ta\_morphometry 21; tc\_iwahashi\_pike.cpp}. Three neighborhood radii (4 (9 x 9 cell neighborhood), 16 (33 x 33 cell neighborhood), and 32 cells (65 x 65 cell neighborhood)) were used for all metrics.
 
-For slope, aspect, and curvature layers, a smoothed, curved surface is fit to all elevations in the window:
+For slope, aspect, and curvature layers, a bivariate quadratic polynomial was first fit to all elevations in the window \citep{conradSystemAutomatedGeoscientific2015, woodChapter14Geomorphometry2009}:
 
 \begin{equation}\label{eq:quad}
 \hat{z}(x,y) = ax^2 + by^2 + cxy + dx + ey + f,
 \end{equation}
 
-where x and y are distances [m] east and north of the center cell. 
+where x and y are distances [m] east and north of the center cell and coefficients $a,...,f$ are fitted by least squares:
+
+\begin{equation}\label{eq:lsq}
+\min_{a,\dots,f} \sum_{i=1}^{n}\left[z_i - \hat{z}(x_i, y_i)\right]^2
+\end{equation}
+
+All cells count equally, and the surface is not constrained to pass through the center cell. Larger windows therefore smooth out small features and represent broader landforms. Slope, aspect, and curvature metrics were then calculated as: 
+
+\begin{subequations}\label{eq:morph}
+\begin{align}
+\beta &= \arctan\left(\sqrt{d^2 + e^2}\right), \label{eq:morph-slope} \\
+\alpha &= 270^{\circ} - \operatorname{atan2}(e,\, d) \pmod{360^{\circ}}, \label{eq:morph-aspect} \\
+\kappa_{\mathrm{prof}} &= \frac{-2\,(ad^2 + be^2 + cde)}{(d^2 + e^2)\,(1 + d^2 + e^2)^{3/2}}, \label{eq:morph-prof} \\
+\kappa_{\mathrm{plan}} &= \frac{2\,(bd^2 + ae^2 - cde)}{(d^2 + e^2)^{3/2}}, \label{eq:morph-plan} \\
+\kappa_{\mathrm{long}} &= \frac{-2\,(ad^2 + be^2 + cde)}{d^2 + e^2}, \label{eq:morph-long} \\
+\kappa_{\mathrm{cross}} &= \frac{-2\,(bd^2 + ae^2 - cde)}{d^2 + e^2}, \label{eq:morph-cross} \\
+\kappa_{\mathrm{max}} &= -a - b + \sqrt{(a - b)^2 + c^2}, \label{eq:morph-max} \\
+\kappa_{\mathrm{min}} &= -a - b - \sqrt{(a - b)^2 + c^2}, \label{eq:morph-min}
+\end{align}
+\end{subequations}
+
 \item \textit{Relative Heights and Slope Positions (5 layers)} : Vector Ruggedness Measure [\textit{vrm\_*}] was quantified using SAGA GIS 9.3.1 \textit{ta\_morphometry 14; relative\_heights.cpp} 
 \item \textit{Topographic Openness (6 layers)} : Positive openness [\textit{po\_*}] and negative openness [\textit{no\_*}] were quantified using SAGA GIS 9.3.1 \textit{ta\_lighting 5; topographic\_openness.cpp} 
 \item \textit{Analytical Hillshading} : Analytical hillshading [\textit{hs\_st}] was quantified using SAGA GIS 9.3.1 \textit{ta\_lighting 0; Hillshade.cpp} 
