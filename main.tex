@@ -354,6 +354,28 @@ All cells count equally, and the surface is not constrained to pass through the 
 \end{align}
 \end{subequations}
 
+where $a$, $b$, $c$, $d$, and $e$ are the coefficients of the fitted quadratic surface (Eq.~\ref{eq:quad}), $\beta$ is slope [\textit{deg}], $\alpha$ is aspect [\textit{deg}]  (clockwise from north), and $\kappa_{prof}$, $\kappa_{plan}$, $\kappa_{long}$, $\kappa_{cross}$, $\kappa_{max}$, $\kappa_{min}$ are the profile, plan, longitudinal, cross-sectional, maximum, and minimum curvatures [\textit{$m^{-1}$}], respectively. These 6 curvature parameters describe differing aspects of landscape geomoprphometry (Table~\ref{tab:curvature}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Curvature metrics calculated from the fitted quadratic surface. All are in m$^{-1}$.}
+\label{tab:curvature}
+\begin{tabular}{@{}llp{5.6cm}l@{}}
+\toprule
+Layer & Symbol & Description \\
+\midrule
+\texttt{profc\_*} & $\kappa_{\mathrm{prof}}$  & Curvature along the steepest slope, corrected for steepness \\ 
+\texttt{planc\_*} & $\kappa_{\mathrm{plan}}$  & Curvature along the contour line, how sharply cntour lines turn, i.e. where flow lines converge or spread \\
+\texttt{longc\_*} & $\kappa_{\mathrm{long}}$  & Curvature along the steepest slope, not corrected for steepness \\
+\texttt{crosc\_*} & $\kappa_{\mathrm{cross}}$ & Curvature across the slope, how pronounced a hollow or spurr is \\ 
+\texttt{maxc\_*}  & $\kappa_{\mathrm{max}}$   & Most convex curvature in any direction \\
+\texttt{minc\_*}  & $\kappa_{\mathrm{min}}$   & Most concave curvature in any direction \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For [\textit{profc\_*}], [\textit{planc\_*}], [\textit{profc\_*}]
+
 \item \textit{Relative Heights and Slope Positions (5 layers)} : Vector Ruggedness Measure [\textit{vrm\_*}] was quantified using SAGA GIS 9.3.1 \textit{ta\_morphometry 14; relative\_heights.cpp} 
 \item \textit{Topographic Openness (6 layers)} : Positive openness [\textit{po\_*}] and negative openness [\textit{no\_*}] were quantified using SAGA GIS 9.3.1 \textit{ta\_lighting 5; topographic\_openness.cpp} 
 \item \textit{Analytical Hillshading} : Analytical hillshading [\textit{hs\_st}] was quantified using SAGA GIS 9.3.1 \textit{ta\_lighting 0; Hillshade.cpp} 
