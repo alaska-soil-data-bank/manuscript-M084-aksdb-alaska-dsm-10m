@@ -50,6 +50,7 @@
 \usepackage{amsmath}
 \usepackage{cases}
 \usepackage{pdflscape} % Use 'lscape' instead if you don't want the PDF viewer to rotate the page
+\usepackage{multirow}
 
 
 \title{AKSDB-GRIDS-10m: Alaska Statewide Digital Soil Mapping of Permafrost, Peat, and Soil Classes: Model Comparison, Calibration, and Multi-Source Validation}
@@ -360,16 +361,27 @@ where $a$, $b$, $c$, $d$, and $e$ are the coefficients of the fitted quadratic s
 \centering
 \caption{Curvature metrics calculated from the fitted quadratic surface. All are in m$^{-1}$.}
 \label{tab:curvature}
-\begin{tabular}{@{}llp{5.6cm}l@{}}
-\toprule
-Layer & Symbol & Description & Value meaning\\
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{5.4cm}l@{}}
+\toprule 
+Layer & Symbol & Description & Value meaning \\
 \midrule
-\texttt{profc\_*} & $\kappa_{\mathrm{prof}}$  & Curvature along the steepest slope, corrected for steepness & $> 0$ = convex, $< 0$ = concave\\ 
-\texttt{planc\_*} & $\kappa_{\mathrm{plan}}$  & Curvature along the contour line, how sharply cntour lines turn, i.e. where flow lines converge or spread & $> 0$ = **\textbf{concave}**, $< 0$ = **\textbf{convex}**\\
-\texttt{longc\_*} & $\kappa_{\mathrm{long}}$  & Curvature along the steepest slope, not corrected for steepness & $> 0$ = convex, $< 0$ = concave\\
-\texttt{crosc\_*} & $\kappa_{\mathrm{cross}}$ & Curvature across the slope, how pronounced a hollow or spurr is & $> 0$ = convex, $< 0$ = concave\\ 
-\texttt{maxc\_*}  & $\kappa_{\mathrm{max}}$   & Most convex curvature in any direction & $> 0$ = convex, $< 0$ = concave; \\
-\texttt{minc\_*}  & $\kappa_{\mathrm{min}}$   & Most concave curvature in any direction & $> 0$ = convex, $< 0$ = concave\\
+\texttt{profc\_*} & $\kappa_{\mathrm{prof}}$  & Curvature along the steepest slope, corrected for steepness & $> 0$ = convex, $< 0$ = concave \\
+\addlinespace
+\texttt{planc\_*} & $\kappa_{\mathrm{plan}}$  & Curvature along the contour line: how sharply contour lines turn, i.e., where flow lines converge or spread & $> 0$ =
+\textbf{concave}, $< 0$ = \textbf{convex} \\
+\addlinespace
+\texttt{longc\_*} & $\kappa_{\mathrm{long}}$  & Curvature along the steepest slope, not corrected for steepness & $> 0$ = convex, $< 0$ = concave \\
+\addlinespace
+\texttt{crosc\_*} & $\kappa_{\mathrm{cross}}$ & Curvature across the slope: how pronounced a hollow or spur is & $> 0$ = convex, $< 0$ = concave \\
+\midrule
+\texttt{maxc\_*}  & $\kappa_{\mathrm{max}}$ & Most convex curvature & $> 0$ = convex, $< 0$ = concave \\
+& & in any direction & $\kappa_{\mathrm{max}} > 0$, $\kappa_{\mathrm{min}} > 0$: dome or peak (level ground), convex bulge or nose of spur (sloping ground) \\
+& & & $\kappa_{\mathrm{max}} > 0$, $\kappa_{\mathrm{min}} \approx 0$: ridge (level ground), spur running downslope or shoulder (sloping ground) \\
+\cmidrule(r){1-3}
+\texttt{minc\_*}  & $\kappa_{\mathrm{min}}$ & Most concave curvature & $\kappa_{\mathrm{max}} > 0$, $\kappa_{\mathrm{min}} < 0$: saddle (level ground), spur flattening or hollow steepening (sloping ground) \\
+& & in any direction & $\kappa_{\mathrm{max}} \approx 0$, $\kappa_{\mathrm{min}} < 0$: channel or trough (level ground), hollow/gully running downslope or footslope (sloping ground) \\
+& & & $\kappa_{\mathrm{max}} < 0$, $\kappa_{\mathrm{min}} < 0$: bowl or pit (level ground), concave bowl or head of hollow (sloping ground) \\
+& & & $\kappa_{\mathrm{max}} \approx 0$, $\kappa_{\mathrm{min}} \approx 0$: flat (level ground), even, planar slope (sloping ground) \\
 \bottomrule
 \end{tabular}
 \end{table}
