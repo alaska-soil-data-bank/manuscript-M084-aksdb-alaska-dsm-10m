@@ -303,7 +303,7 @@ This results in CI values from -100 (all cells face the center, i.e. in a pit or
 
 \item \textit{Ruggedness Indices (6 layers)} : Vector Ruggedness Measure (VRM) [\textit{vrm\_*}] was quantified using SAGA GIS 9.3.1 \textit{ta\_morphometry 17; ruggedness.cpp} and Terrain Ruggedness Index (TRI) [\textit{tri\_*}] was quantified using SAGA GIS 9.3.1 \textit{ta\_morphometry 16; ruggedness.cpp}. 
 
-VRM \citep{} describes how much the orientation of the ground surface (using both slope and aspect) vary within a neighborhood. An evenly sloping surface (i.e. all surrounding cells face the same direction) results in a VRM is zero, regardless of slope steepness, whereas TRI (described below) increases with slope even when the surface is smooth. VRM is calculated as:
+VRM \citep{sappingtonQuantifyingLandscapeRuggedness2007, hobsonSurfaceRoughnessTopography1972} describes how much the orientation of the ground surface (using both slope and aspect) vary within a neighborhood. An evenly sloping surface (i.e. all surrounding cells face the same direction) results in a VRM is zero, regardless of slope steepness, whereas TRI (described below) increases with slope even when the surface is smooth. VRM is calculated as:
 
 \begin{subequations}\label{eq:vrm}
 \begin{align}
@@ -317,9 +317,23 @@ w_i &= \cos\beta_i \label{eq:vrm-w} \\
 
 where $u_i$ is the angle (in easting) from cell $i$ to the center cell, $v_i$ is the angle (in northing) from cell $i$ to the center cell, $w_i$ is the angle (in elevation, $z$) from cell $i$ to the center cell, $\beta_i$ is the slope of cell $i$, and $\alpha_i$ is the aspect of cell $i$.
 
+TRI represents the typical elevation difference between a cell and its surroundings, in meters. The SAGA TRI algorithm \citep{conradSystemAutomatedGeoscientific2015} is adapted from \citet{rileyTerrainRuggednessIndex1999}:
 
-\item \textit{Ruggedness Indices (6 layers)} : Vector Ruggedness Measure [\textit{vrm\_*}] was quantified using SAGA GIS 9.3.1 \textit{ta\_morphometry 17; ruggedness.cpp} and Terrain Ruggedness Index (TRI) [\textit{tri\_*}] was quantified using SAGA GIS 9.3.1 \textit{ta\_morphometry 16; ruggedness.cpp} 
-\item \textit{Morphometric Features and Terrain Surface Convexity (30 layers)} : Standard morphometric features [\textit{morpfeat\_*}], slope [\textit{sl\_*}], aspect [\textit{aspct\_*}], and curvatures (profile [\textit{profc\_*}], plan [\textit{planc\_*}], longitudinal [\textit{longc\_*}], cross-sectional[\textit{crosc\_*}], maximum [\textit{maxc\_*}], minimum [\textit{minc\_*}]) were quantified using SAGA GIS 9.3.1 \textit{ta\_morphometry 23; param\_scale.cpp}, while Terrain Surface Convexity [\textit{tsc\_*}] was quantified using SAGA GIS 9.3.1 \textit{ta\_morphometry 21; tc\_iwahashi\_pike.cpp} using three neighborhood sizes (4, 16, and 32 cells) for all metrics.
+\begin{equation}\label{eq:tri}
+\mathrm{TRI} = \sqrt{\frac{1}{n}\sum_{i=1}^{n}\left(z_i - z\right)^2},
+\end{equation}
+
+where $z$ is the elevation of the center cell, $z_i$[m] is the elevation of cell $i$ in the neighborhood window, and $n$ is the number of cells in the window, including the center cell. We used window radii of 4 cells [\textit{tri\_4}] (9x9 window), 16 cells [\textit{tri\_16}] (33 x 33 cell window) and 32 cells [\textit{tri\_32}] (65 x 65 cell window). The SAGA TRI algorithm differs from \citet{rileyTerrainRuggednessIndex1999} by using the mean rather than the sum of squared elevation differences.
+
+\item \textit{Morphometric Features and Terrain Surface Convexity (30 layers)} : Standard morphometric features [\textit{morpfeat\_*}], slope [\textit{sl\_*}], aspect [\textit{aspct\_*}], and curvatures (profile [\textit{profc\_*}], plan [\textit{planc\_*}], longitudinal [\textit{longc\_*}], cross-sectional[\textit{crosc\_*}], maximum [\textit{maxc\_*}], minimum [\textit{minc\_*}]) were quantified using SAGA GIS 9.3.1 \textit{ta\_morphometry 23; param\_scale.cpp}, while Terrain Surface Convexity [\textit{tsc\_*}] was quantified using SAGA GIS 9.3.1 \textit{ta\_morphometry 21; tc\_iwahashi\_pike.cpp} using three neighborhood sizes (4, 16, and 32 cells) for all metrics
+
+For slope, aspect, and curvature layers, a smoothed, curved surface is fit to all elevations in the window:
+
+\begin{equation}\label{eq:quad}
+\hat{z}(x,y) = ax^2 + by^2 + cxy + dx + ey + f,
+\end{equation}
+
+where x and y are distances [m] east and north of the center cell. 
 \item \textit{Relative Heights and Slope Positions (5 layers)} : Vector Ruggedness Measure [\textit{vrm\_*}] was quantified using SAGA GIS 9.3.1 \textit{ta\_morphometry 14; relative\_heights.cpp} 
 \item \textit{Topographic Openness (6 layers)} : Positive openness [\textit{po\_*}] and negative openness [\textit{no\_*}] were quantified using SAGA GIS 9.3.1 \textit{ta\_lighting 5; topographic\_openness.cpp} 
 \item \textit{Analytical Hillshading} : Analytical hillshading [\textit{hs\_st}] was quantified using SAGA GIS 9.3.1 \textit{ta\_lighting 0; Hillshade.cpp} 
