@@ -1,0 +1,28 @@
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Morphometric feature classes (\texttt{morpfeat\_*}) and the rules used to assign them (Wood, 1996). Slope ($\beta$) and curvatures are from the fitted quadratic surface. $+$, $0$, and $-$ indicate curvature above $0.0001$, within $\pm 0.0001$, and below $-0.0001$~m$^{-1}$, respectively. Blank cells indicate that the metric is not used.}
+\label{tab:morpfeat}
+\begin{tabular}{@{}cl>{\raggedright\arraybackslash}p{5.6cm}lccc@{}}
+\toprule
+Code & Class & Description & Slope & $\kappa_{\mathrm{cross}}$ &
+$\kappa_{\mathrm{max}}$ & $\kappa_{\mathrm{min}}$ \\
+\midrule
+1 & Planar  & Level or evenly sloping, not curved & $\beta \le 1^{\circ}$ & & $0$ & $0$ \\
+& & across the slope & $\beta > 1^{\circ}$ & $0$ & & \\
+\addlinespace
+2 & Pit & Concave in all directions & $\beta \le 1^{\circ}$ & & $-$ & $-$ \\
+\addlinespace
+3 & Channel & Concave in one direction (level) or & $\beta \le 1^{\circ}$ & & $0$ & $-$ \\
+& & across the slope (sloping) & $\beta > 1^{\circ}$ & $ $ & & \\
+\addlinespace
+4 & Pass & Saddle: convex in one direction, concave in the other & $\beta \le
+1^{\circ}$ & & $+$ & $-$ \\
+\addlinespace
+5 & Ridge & Convex in one direction (level) or & $\beta \le 1^{\circ}$ & & $+$ & $0$ \\
+& & across the slope (sloping) & $\beta > 1^{\circ}$ & $+$ & & \\
+\addlinespace
+6 & Peak & Convex in all directions & $\beta \le 1^{\circ}$ & & $+$ & $+$ \\
+\bottomrule
+\end{tabular}
+\end{table}

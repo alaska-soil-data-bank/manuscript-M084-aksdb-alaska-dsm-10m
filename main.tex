@@ -326,7 +326,7 @@ TRI represents the typical elevation difference between a cell and its surroundi
 
 where $z$ is the elevation of the center cell, $z_i$[m] is the elevation of cell $i$ in the neighborhood window, and $n$ is the number of cells in the window, including the center cell. We used window radii of 4 cells [\textit{tri\_4}] (9x9 window), 16 cells [\textit{tri\_16}] (33 x 33 cell window) and 32 cells [\textit{tri\_32}] (65 x 65 cell window). The SAGA TRI algorithm differs from \citet{rileyTerrainRuggednessIndex1999} by using the mean rather than the sum of squared elevation differences.
 
-\item \textit{Morphometric Features and Terrain Surface Convexity (30 layers)} : Standard morphometric features [\textit{morpfeat\_*}], slope [\textit{sl\_*}], aspect [\textit{aspct\_*}], and curvatures (profile [\textit{profc\_*}], plan [\textit{planc\_*}], longitudinal [\textit{longc\_*}], cross-sectional[\textit{crosc\_*}], maximum [\textit{maxc\_*}], minimum [\textit{minc\_*}]) were quantified using SAGA GIS 9.3.1 \textit{ta\_morphometry 23; param\_scale.cpp}, while Terrain Surface Convexity [\textit{tsc\_*}] was quantified using SAGA GIS 9.3.1 \textit{ta\_morphometry 21; tc\_iwahashi\_pike.cpp}. Three neighborhood radii (4 (9 x 9 cell neighborhood), 16 (33 x 33 cell neighborhood), and 32 cells (65 x 65 cell neighborhood)) were used for all metrics.
+\item \textit{Morphometric Features and Terrain Surface Convexity (27 layers)} : Standard morphometric features slope [\textit{sl\_*}], aspect [\textit{aspct\_*}], and curvatures (profile [\textit{profc\_*}], plan [\textit{planc\_*}], longitudinal [\textit{longc\_*}], cross-sectional[\textit{crosc\_*}], maximum [\textit{maxc\_*}], minimum [\textit{minc\_*}]) were quantified using SAGA GIS 9.3.1 \textit{ta\_morphometry 23; param\_scale.cpp}, while Terrain Surface Convexity [\textit{tsc\_*}] was quantified using SAGA GIS 9.3.1 \textit{ta\_morphometry 21; tc\_iwahashi\_pike.cpp}. Three neighborhood radii (4 (9 x 9 cell neighborhood), 16 (33 x 33 cell neighborhood), and 32 cells (65 x 65 cell neighborhood)) were used for all metrics.
 
 For slope, aspect, and curvature layers, a bivariate quadratic polynomial was first fit to all elevations in the window \citep{conradSystemAutomatedGeoscientific2015, woodChapter14Geomorphometry2009}:
 
@@ -342,56 +342,21 @@ where x and y are distances [m] east and north of the center cell and coefficien
 
 All cells count equally, and the surface is not constrained to pass through the center cell. Larger windows therefore smooth out small features and represent broader landforms. Slope, aspect, and curvature metrics were then calculated as: 
 
-% === Slope, aspect, curvature equations ===
-% {
-\begin{subequations}\label{eq:morph}
-\begin{align}
-\beta &= \arctan\left(\sqrt{d^2 + e^2}\right), \label{eq:morph-slope} \\
-\alpha &= 270^{\circ} - \operatorname{atan2}(e,\, d) \pmod{360^{\circ}}, \label{eq:morph-aspect} \\
-\kappa_{\mathrm{prof}} &= \frac{-2\,(ad^2 + be^2 + cde)}{(d^2 + e^2)\,(1 + d^2 + e^2)^{3/2}}, \label{eq:morph-prof} \\
-\kappa_{\mathrm{plan}} &= \frac{2\,(bd^2 + ae^2 - cde)}{(d^2 + e^2)^{3/2}}, \label{eq:morph-plan} \\
-\kappa_{\mathrm{long}} &= \frac{-2\,(ad^2 + be^2 + cde)}{d^2 + e^2}, \label{eq:morph-long} \\
-\kappa_{\mathrm{cross}} &= \frac{-2\,(bd^2 + ae^2 - cde)}{d^2 + e^2}, \label{eq:morph-cross} \\
-\kappa_{\mathrm{max}} &= -a - b + \sqrt{(a - b)^2 + c^2}, \label{eq:morph-max} \\
-\kappa_{\mathrm{min}} &= -a - b - \sqrt{(a - b)^2 + c^2}, \label{eq:morph-min}
-\end{align}
-\end{subequations}
-% }
+\input{equations/eq-slope-aspect-curvature} % slope, aspect, curvature equations
 
 where $a$, $b$, $c$, $d$, and $e$ are the coefficients of the fitted quadratic surface (Eq.~\ref{eq:quad}), $\beta$ is slope [\textit{deg}], $\alpha$ is aspect [\textit{deg}]  (clockwise from north), and $\kappa_{prof}$, $\kappa_{plan}$, $\kappa_{long}$, $\kappa_{cross}$, $\kappa_{max}$, $\kappa_{min}$ are the profile, plan, longitudinal, cross-sectional, maximum, and minimum curvatures [\textit{$m^{-1}$}], respectively. These 6 curvature parameters describe differing aspects of landscape geomoprphometry (Table~\ref{tab:curvature}).
 
-\begin{table}[!htbp]
-\centering
-\small
-\caption{Curvature metrics calculated from the fitted quadratic surface. All are in m$^{-1}$.}
-\label{tab:curvature}
-\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{7.6cm}@{}}
-\toprule
-Layer & Symbol & Description & Value meaning \\
-\midrule
-\texttt{profc\_*} & $\kappa_{\mathrm{prof}}$  & Curvature along the steepest slope, corrected for steepness & $> 0$ = convex, $< 0$ = concave \\
-\addlinespace
-\texttt{planc\_*} & $\kappa_{\mathrm{plan}}$  & Curvature along the contour line:
-how sharply contour lines turn, i.e., where flow lines converge or spread & $> 0$ =
-\textbf{concave}, $< 0$ = \textbf{convex} \\
-\addlinespace
-\texttt{longc\_*} & $\kappa_{\mathrm{long}}$  & Curvature along the steepest slope, not corrected for steepness & $> 0$ = convex, $< 0$ = concave \\
-\addlinespace
-\texttt{crosc\_*} & $\kappa_{\mathrm{cross}}$ & Curvature across the slope: how pronounced a hollow or spur is & $> 0$ = convex, $< 0$ = concave \\
-\midrule
-\texttt{maxc\_*}  & $\kappa_{\mathrm{max}}$ & Most convex curvature & $> 0$ = convex, $< 0$ = concave (both metrics) \\
-& & in any direction & $\kappa_{\mathrm{max}} > 0$, $\kappa_{\mathrm{min}} > 0$: dome or peak (level ground); convex bulge or nose of spur (sloping ground)\\
-& & & $\kappa_{\mathrm{max}} > 0$, $\kappa_{\mathrm{min}} \approx 0$: ridge (level ground); spur running downslope or shoulder (sloping ground) \\
-\cmidrule(r){1-3}
-\texttt{minc\_*}  & $\kappa_{\mathrm{min}}$ & Most concave curvature in any direction & $\kappa_{\mathrm{max}} > 0$, $\kappa_{\mathrm{min}} < 0$: saddle (level ground); spur flattening or hollow steepening downslope (sloping ground) \\
-& & & $\kappa_{\mathrm{max}} \approx 0$, $\kappa_{\mathrm{min}} < 0$: channel or trough (level ground); hollow or gully running downslope, or footslope (sloping ground) \\
-& & & $\kappa_{\mathrm{max}} < 0$, $\kappa_{\mathrm{min}} < 0$: bowl or pit (level ground); concave bowl or head of hollow (sloping ground) \\
-& & & $\kappa_{\mathrm{max}} \approx 0$, $\kappa_{\mathrm{min}} \approx 0$: flat (level ground); even, planar slope (sloping ground) \\
-\bottomrule
-\end{tabular}
-\end{table}
+\input{tables/tab-curvature-meaning} % curvature meaning table
 
 For [\textit{profc\_*}], [\textit{longc\_*}], [\textit{crosc\_*}], [\textit{maxc\_*}], and [\textit{minc\_*}], positive values ($> 0$) represent convex curvature, while negative values ($< 0$) represent concave curvature. Note that for [\textit{planc\_*}], vales are reversed (negative values ($< 0$) represent \textbf{convex} curvature, while positive values ($> 0$ represent \textbf{concave} curvature.
+
+\item \textit{Landform Classes (3 layers)} : Landform classes [\textit{morpfeat\_*}] were produced using SAGA GIS 9.3.1 \textit{ta\_morphometry 23; param\_scale.cpp}, using three neighborhood radii (4 (9 x 9 cell neighborhood), 16 (33 x 33 cell neighborhood), and 32 cells (65 x 65 cell neighborhood)). [\textit{morpfeat\_*}] sorts every cell into one of six classes using the original fitted surfacees from the Morphometric Features layers (above). Each cell passes through a tolerance filter to determine if it is "level" ($\beta \leq 1$[deg]) or "sloping"  ($\beta > 1$). Then a second tolerance filter is used to determine whether the cell is "not curved" ($\kappa_{crosc} \leq \pm0.0001$ ) or "curved" ($\kappa_{crosc} > \pm 0.0001$). The landform class for each cell is then determined as:
+
+\input{tables/tab-morphometric-feature-classes} % morphometric feature classes table
+
+"Ridge" and "channel" terminology here are applied broadly, on slopes they may mean any spur or hollow features. "Peaks", "pits" and "passes" can only occur on level ground so they may be the rarest classes (need to check). Shoulders and footslopes aren;t identified. The default curvature tolerance we used (the parameter is TOL\_CURVE=0.0001) mayb be fairly small and mean that we are picking up more DEM noise especially at smaller enighborhoods where few cells are likely to be planar at that tolerance (bend of 8cm over 40m at that scale).
+
+\textbf{NOTE: something I uncovered here - we may have inadvertently used cubic convolution (based on colby's script - and coarsened to 30m .... maybe ...need to check - we should have used nearest neighbor to retain classe codes}
 
 \item \textit{Relative Heights and Slope Positions (5 layers)} : Vector Ruggedness Measure [\textit{vrm\_*}] was quantified using SAGA GIS 9.3.1 \textit{ta\_morphometry 14; relative\_heights.cpp} 
 \item \textit{Topographic Openness (6 layers)} : Positive openness [\textit{po\_*}] and negative openness [\textit{no\_*}] were quantified using SAGA GIS 9.3.1 \textit{ta\_lighting 5; topographic\_openness.cpp} 
